@@ -56,9 +56,26 @@ summary{padding:20px 0}
 footer{padding:24px 7%;text-align:center}
 footer span{flex:1 1 100%;order:3}
 }
+#videos{display:block;background:#20392f;color:white}
+#videos .video-heading{max-width:760px;margin-bottom:40px}
+#videos h2{color:white}
+#videos p{color:#dce4df}
+.video-carousel{max-width:1180px;margin:0 auto}
+.video-slide{display:none}
+.video-slide.active{display:block}
+.video-slide video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#091a17}
+.video-copy{padding:20px 0 0}
+.video-copy h3{font:28px Georgia;margin:0 0 8px}
+.video-copy p{margin:0}
+.video-controls{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.video-controls button{width:44px;height:44px;border:1px solid #bead86;background:transparent;color:white;cursor:pointer;font-size:24px}
+.video-dots{display:flex;gap:10px}
+.video-dots button{width:12px;height:12px;padding:0;border:1px solid #bead86;border-radius:50%;background:transparent;cursor:pointer}
+.video-dots button.active{background:#bead86}
+@media(max-width:970px){#videos .video-heading{margin-bottom:28px}.video-copy h3{font-size:24px}}
 </style>
 <header class="top"><a class="brand" href="#home"><img src="logo.png" alt="Premier Aravt Builders"></a>
-<nav id="links"><a href="#home" class="active">Home</a><a href="#residence">First Home</a><a href="#adu">ADUs</a><a href="#about">About Us</a><a href="#process">Our Process</a><a href="#contact">Contact</a></nav>
+<nav id="links"><a href="#home" class="active">Home</a><a href="#residence">First Home</a><a href="#videos">Videos</a><a href="#adu">ADUs</a><a href="#about">About Us</a><a href="#process">Our Process</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact">Start a Project</a><button aria-label="Toggle navigation" aria-expanded="false" aria-controls="links">Menu</button></header>
 <main id="home"><div><div class="label">Northern Virginia Home Builder</div><h1>Custom homes,<br><i>built around you.</i></h1><a class="btn" href="#residence">Explore Our First Home</a></div><div class="base"><a href="#residence">Scroll to explore</a><span>Proposed home · Concept rendering</span></div></main>
 <section id="residence"><div><div class="label">In planning · Northern Virginia</div>
@@ -67,6 +84,17 @@ footer span{flex:1 1 100%;order:3}
 <p><strong>6 bedrooms · 5,033 sq ft above grade</strong><br>Three floors plus a separate basement level</p>
 <div id="choices" aria-label="Choose a drawing"></div><p id="note" aria-live="polite"></p></div>
 <figure><a id="drawing" href="plan1.png" target="_blank" rel="noopener"><img id="plan" src="plan1.png" alt="First floor"><figcaption id="caption">Open full drawing</figcaption></a></figure></section>
+<section id="videos">
+<div class="video-heading"><div class="label">Video gallery · This home</div><h2>See the design in motion</h2><p>Explore the architectural concept through a short promotional film, a closer look at the home, and a floor-plan walkthrough.</p></div>
+<div class="video-carousel" aria-label="Home video carousel" tabindex="0">
+<div class="video-track">
+<article class="video-slide active"><video controls playsinline preload="metadata" poster="home.jpg" aria-label="Architectural design promotional video"><source src="architectural-promo.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Architectural design</h3><p>A short promotional film highlighting the home’s steep gables, covered porch, dormers, and balanced exterior proportions.</p></div></article>
+<article class="video-slide"><video controls playsinline preload="metadata" poster="home.jpg" aria-label="Home exterior detail video"><source src="home-detail.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Exterior details</h3><p>A slow architectural reveal of the home’s façade, windows, porch, garage, and landscaping.</p></div></article>
+<article class="video-slide"><video controls playsinline preload="metadata" poster="plan1.png" aria-label="First floor plan walkthrough"><source src="floor-plan-tour.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>First-floor plan</h3><p>A concise walkthrough of the 2,025-square-foot main level and its living spaces.</p></div></article>
+</div>
+<div class="video-controls"><button class="video-prev" aria-label="Previous video">‹</button><div class="video-dots" aria-label="Choose a video"><button class="active" aria-label="Show architectural design video" aria-pressed="true"></button><button aria-label="Show exterior details video" aria-pressed="false"></button><button aria-label="Show first-floor plan video" aria-pressed="false"></button></div><button class="video-next" aria-label="Next video">›</button></div>
+</div>
+</section>
 <section id="adu">
 <div><div class="label">Accessory dwelling units · Northern Virginia</div>
 <h2>Build an ADU</h2>
@@ -98,6 +126,18 @@ document.querySelector('#drawing').href=plan.src;
 document.querySelector('#caption').textContent='A-00'+(index+1)+' · Open '+label.toLowerCase()+' in a new tab';
 }});
 choices.firstChild.click();
+
+const videoSlides=[...document.querySelectorAll('.video-slide')],videoDots=[...document.querySelectorAll('.video-dots button')],videoCarousel=document.querySelector('.video-carousel');
+let videoIndex=0;
+function showVideo(index){
+videoIndex=(index+videoSlides.length)%videoSlides.length;
+videoSlides.forEach((slide,i)=>{slide.classList.toggle('active',i===videoIndex);if(i!==videoIndex)slide.querySelector('video').pause()});
+videoDots.forEach((dot,i)=>{dot.classList.toggle('active',i===videoIndex);dot.setAttribute('aria-pressed',i===videoIndex)});
+}
+document.querySelector('.video-prev').onclick=()=>showVideo(videoIndex-1);
+document.querySelector('.video-next').onclick=()=>showVideo(videoIndex+1);
+videoDots.forEach((dot,index)=>dot.onclick=()=>showVideo(index));
+videoCarousel.onkeydown=e=>{if(e.key==='ArrowLeft')showVideo(videoIndex-1);if(e.key==='ArrowRight')showVideo(videoIndex+1)};
 
 const menu=document.querySelector('nav'),toggle=document.querySelector('button');
 function show(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open);toggle.textContent=open?'×':'Menu'}
