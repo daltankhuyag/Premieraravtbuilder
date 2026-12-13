@@ -34,6 +34,28 @@ html{scroll-padding-top:132px}
 #adu .btn{display:inline-flex;margin-top:24px}
 #adu .detail{text-decoration:underline;text-underline-offset:5px}
 @media(min-width:971px) and (max-width:1220px){header nav{gap:18px}}
+@media(max-width:970px){
+body{overflow-x:hidden}
+header button{min-width:44px;min-height:44px}
+h1{font-size:clamp(38px,11.5vw,48px);line-height:.98}
+main{background-position:76% center}
+section,article{padding:54px 7%}
+#choices button{min-height:44px}
+figure img{height:auto;max-height:420px}
+footer{gap:16px}
+}
+@media(max-width:500px){
+main{padding-top:158px;padding-bottom:82px}
+.base{bottom:20px}
+.base span{max-width:48%;line-height:1.45}
+section,article{padding:48px 7%}
+h2{font-size:clamp(36px,12vw,48px)}
+#choices{gap:6px}
+#choices button{flex:1 1 calc(50% - 6px);padding:11px 8px}
+summary{padding:20px 0}
+footer{padding:24px 7%;text-align:center}
+footer span{flex:1 1 100%;order:3}
+}
 </style>
 <header class="top"><a class="brand" href="#home"><img src="logo.png" alt="Premier Aravt Builders"></a>
 <nav id="links"><a href="#home" class="active">Home</a><a href="#residence">First Home</a><a href="#adu">ADUs</a><a href="#about">About Us</a><a href="#process">Our Process</a><a href="#contact">Contact</a></nav>
