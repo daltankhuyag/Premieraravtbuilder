@@ -55,6 +55,7 @@ h2{font-size:clamp(36px,12vw,48px)}
 summary{padding:20px 0}
 footer{padding:24px 7%;text-align:center}
 footer span{flex:1 1 100%;order:3}
+.footer-address{font-size:18px;line-height:1.5}
 }
 #videos{display:block;background:#20392f;color:white}
 #videos .video-heading{max-width:760px;margin-bottom:40px}
@@ -65,8 +66,8 @@ footer span{flex:1 1 100%;order:3}
 .video-slide.active{display:block}
 .video-slide video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#091a17}
 .video-copy{padding:20px 0 0}
-.video-copy h3{font:28px Georgia;margin:0 0 8px}
-.video-copy p{margin:0}
+.video-copy h3{font:28px Georgia;margin:0 0 8px;color:#20392f}
+#videos .video-copy p{margin:0;color:#515e57}
 @media(max-width:970px){#videos .video-heading{margin-bottom:28px}.video-copy h3{font-size:24px}}
 </style>
 <header class="top"><a class="brand" href="#home"><img src="logo.png" alt="Premier Aravt Builders"></a>
@@ -106,7 +107,7 @@ footer span{flex:1 1 100%;order:3}
 <details><summary><b>03</b>Build your home</summary><p>We coordinate the trades and inspections from foundation through finishes. Along the way, we review progress and upcoming decisions with you.</p></details>
 <details><summary><b>04</b>Walk through together</summary><p>We tour the home with you, review how its systems work, and make a list of any final adjustments before handing over the keys.</p></details></article>
 <section id="contact"><div><div class="label">Contact</div><h2>Let’s talk about your home.</h2></div><div><p>Email us your preferred location, where you are in the planning process, and the best way to reach you.</p><a href="mailto:bay@premieraravt.com?subject=Custom%20home%20inquiry">bay@premieraravt.com →</a></div></section>
-<footer><a href="#home"><img src="logo.png" alt="Premier Aravt Builders"></a><span>4124 Walney Rd., Chantilly, VA 20151, Suite C<br><a href="tel:+17038641919">703-864-1919</a> · <a href="privacy-policy.html">Privacy Policy</a><br>© Premier Aravt Builder</span><a href="#home">Back to top ↑</a></footer>
+<footer><a href="#home"><img src="logo.png" alt="Premier Aravt Builders"></a><span><span class="footer-address">4124 Walney Rd., Chantilly, VA 20151, Suite C</span><br><a href="tel:+17038641919">703-864-1919</a> · <a href="privacy-policy.html">Privacy Policy</a><br>© Premier Aravt Builder</span><a href="#home">Back to top ↑</a></footer>
 <script>
 const plans=[['First floor','2,025 sq ft · A front office, a bedroom with a nearby bath, and a one-car garage share the main level with the living spaces.'],['Second floor','2,277 sq ft · The primary suite opens onto a roof terrace. Three more bedrooms and the laundry are on this floor.'],['Third floor','731 sq ft · A bedroom and bath sit under the roof, apart from the main bedroom level.'],['Basement','A recreation room and wet bar share this level with storage and mechanical space. The basement is excluded from the living area above.'],['Front elevation','The plans pair painted brick with vertical siding, projecting bays and a central dormer. Exterior colors in the rendering are illustrative.']];
 const choices=document.querySelector('#choices');
