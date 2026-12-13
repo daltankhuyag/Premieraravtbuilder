@@ -1,0 +1,6 @@
+.vs/
+bin/
+obj/
+Premieraravtbuilder/
+*.user
+*.suo
