@@ -67,11 +67,6 @@ footer span{flex:1 1 100%;order:3}
 .video-copy{padding:20px 0 0}
 .video-copy h3{font:28px Georgia;margin:0 0 8px}
 .video-copy p{margin:0}
-.video-controls{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
-.video-controls button{width:44px;height:44px;border:1px solid #bead86;background:transparent;color:white;cursor:pointer;font-size:24px}
-.video-dots{display:flex;gap:10px}
-.video-dots button{width:12px;height:12px;padding:0;border:1px solid #bead86;border-radius:50%;background:transparent;cursor:pointer}
-.video-dots button.active{background:#bead86}
 @media(max-width:970px){#videos .video-heading{margin-bottom:28px}.video-copy h3{font-size:24px}}
 </style>
 <header class="top"><a class="brand" href="#home"><img src="logo.png" alt="Premier Aravt Builders"></a>
@@ -86,13 +81,12 @@ footer span{flex:1 1 100%;order:3}
 <figure><a id="drawing" href="plan1.png" target="_blank" rel="noopener"><img id="plan" src="plan1.png" alt="First floor"><figcaption id="caption">Open full drawing</figcaption></a></figure></section>
 <section id="videos">
 <div class="video-heading"><div class="label">Video gallery · This home</div><h2>See the design in motion</h2><p>Explore the architectural concept through a short promotional film, a closer look at the home, and a floor-plan walkthrough.</p></div>
-<div class="video-carousel" aria-label="Home video carousel" tabindex="0">
+<div class="video-carousel" aria-label="Home video carousel" aria-live="polite">
 <div class="video-track">
-<article class="video-slide active"><video controls playsinline preload="metadata" poster="home.jpg" aria-label="Architectural design promotional video"><source src="architectural-promo.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Architectural design</h3><p>A short promotional film highlighting the home’s steep gables, covered porch, dormers, and balanced exterior proportions.</p></div></article>
-<article class="video-slide"><video controls playsinline preload="metadata" poster="home.jpg" aria-label="Home exterior detail video"><source src="home-detail.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Exterior details</h3><p>A slow architectural reveal of the home’s façade, windows, porch, garage, and landscaping.</p></div></article>
-<article class="video-slide"><video controls playsinline preload="metadata" poster="plan1.png" aria-label="First floor plan walkthrough"><source src="floor-plan-tour.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>First-floor plan</h3><p>A concise walkthrough of the 2,025-square-foot main level and its living spaces.</p></div></article>
+<article class="video-slide active"><video autoplay muted playsinline preload="metadata" poster="home.jpg" aria-label="Architectural design promotional video"><source src="architectural-promo.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Architectural design</h3><p>A 15-second promotional film highlighting the home’s steep gables, covered porch, dormers, and balanced exterior proportions.</p></div></article>
+<article class="video-slide"><video muted playsinline preload="metadata" poster="home.jpg" aria-label="Home exterior detail video"><source src="home-detail.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Exterior details</h3><p>A 15-second architectural reveal of the home’s façade, windows, porch, garage, and landscaping.</p></div></article>
+<article class="video-slide"><video muted playsinline preload="metadata" poster="plan1.png" aria-label="First floor plan review"><source src="floor-plan-tour.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-copy"><h3>Plan review</h3><p>A 15-second walkthrough of the 2,025-square-foot main level and its living spaces.</p></div></article>
 </div>
-<div class="video-controls"><button class="video-prev" aria-label="Previous video">‹</button><div class="video-dots" aria-label="Choose a video"><button class="active" aria-label="Show architectural design video" aria-pressed="true"></button><button aria-label="Show exterior details video" aria-pressed="false"></button><button aria-label="Show first-floor plan video" aria-pressed="false"></button></div><button class="video-next" aria-label="Next video">›</button></div>
 </div>
 </section>
 <section id="adu">
@@ -127,17 +121,18 @@ document.querySelector('#caption').textContent='A-00'+(index+1)+' · Open '+labe
 }});
 choices.firstChild.click();
 
-const videoSlides=[...document.querySelectorAll('.video-slide')],videoDots=[...document.querySelectorAll('.video-dots button')],videoCarousel=document.querySelector('.video-carousel');
+const videoSlides=[...document.querySelectorAll('.video-slide')];
 let videoIndex=0;
 function showVideo(index){
 videoIndex=(index+videoSlides.length)%videoSlides.length;
-videoSlides.forEach((slide,i)=>{slide.classList.toggle('active',i===videoIndex);if(i!==videoIndex)slide.querySelector('video').pause()});
-videoDots.forEach((dot,i)=>{dot.classList.toggle('active',i===videoIndex);dot.setAttribute('aria-pressed',i===videoIndex)});
+videoSlides.forEach((slide,i)=>{
+const video=slide.querySelector('video');
+slide.classList.toggle('active',i===videoIndex);
+if(i===videoIndex){video.currentTime=0;video.play().catch(()=>{})}
+else{video.pause();video.currentTime=0}
+});
 }
-document.querySelector('.video-prev').onclick=()=>showVideo(videoIndex-1);
-document.querySelector('.video-next').onclick=()=>showVideo(videoIndex+1);
-videoDots.forEach((dot,index)=>dot.onclick=()=>showVideo(index));
-videoCarousel.onkeydown=e=>{if(e.key==='ArrowLeft')showVideo(videoIndex-1);if(e.key==='ArrowRight')showVideo(videoIndex+1)};
+setInterval(()=>showVideo(videoIndex+1),15000);
 
 const menu=document.querySelector('nav'),toggle=document.querySelector('button');
 function show(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open);toggle.textContent=open?'×':'Menu'}
