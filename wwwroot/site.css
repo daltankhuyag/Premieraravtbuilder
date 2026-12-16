@@ -52,7 +52,7 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .hero{position:relative;isolation:isolate;height:clamp(538px,45.6vw,1000px);color:white;background:#1c2c20}
 .scenes,.scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .scenes{overflow:hidden}
-.scene{object-fit:cover;object-position:58% center;z-index:0}
+.scene{object-fit:contain;object-position:center;z-index:0}
 .hero:after{content:"";background:linear-gradient(90deg,rgba(9,24,18,.62),rgba(10,24,19,.34) 27%,rgba(13,26,17,.04) 55%,transparent 76%),linear-gradient(0deg,rgba(6,17,11,.56),transparent 20%);z-index:-1}
 .hero-body{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;position:relative}
 .hero-text{padding-bottom:1.2vw}
@@ -374,9 +374,9 @@ dialog.rendering{background:#122822;color:white;--line:#ffffff38}
   h1{font-size:clamp(3rem,12.2vw,4.65rem);line-height:.98}
   .hero .button{min-height:45px;font-size:.89rem;padding:.8rem 1.15rem;margin-top:22px;gap:.65rem}
   .hero .button svg{width:1.22rem;height:1.22rem}
-  .hero-foot{position:static;margin-top:calc(70vw - 10px)}
+  .hero-foot{position:static;margin-top:calc(45.5vw - 10px)}
   .scenes{z-index:-3}
-  .scene{height:74vw;top:auto;bottom:0;object-position:90% center}
+  .scene{height:auto;aspect-ratio:1860 / 846;top:auto;bottom:0;object-position:center bottom}
   .hero{background:#162f27}
   .hero:after{background:linear-gradient(to top,#071c15cc,transparent 25vw)}
   .rendering-open span{font-size:.78rem}
