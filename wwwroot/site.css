@@ -53,22 +53,23 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .scenes,.scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .scenes{overflow:hidden}
 .scene{object-fit:contain;object-position:center;z-index:0}
-.hero:after{content:"";background:linear-gradient(90deg,rgba(9,24,18,.62),rgba(10,24,19,.34) 27%,rgba(13,26,17,.04) 55%,transparent 76%),linear-gradient(0deg,rgba(6,17,11,.56),transparent 20%);z-index:-1}
+.hero:after{content:"";background:linear-gradient(90deg,rgba(8,22,17,.78),rgba(9,24,18,.53) 30%,rgba(13,26,17,.19) 56%,transparent 78%),linear-gradient(0deg,rgba(6,17,11,.58),transparent 24%);z-index:-1}
 .hero-body{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;position:relative}
-.hero-text{padding-bottom:1.2vw}
+.hero-text{max-width:min(100%,800px);padding-bottom:1.2vw}
 .hero .eyebrow,footer .eyebrow{color:#fff;letter-spacing:.19em;font-weight:400}
-.hero .eyebrow{font-size:clamp(.78rem,.94vw,1rem);margin-bottom:clamp(21px,1.9vw,32px)}
+.hero .eyebrow{font-size:clamp(.78rem,.94vw,1rem);margin-bottom:clamp(21px,1.9vw,32px);text-shadow:0 1px 12px #07130f99}
 .hero .eyebrow:before,footer .eyebrow:before{background:#d8b775;width:clamp(36px,3.25vw,58px)}
-h1{font-size:clamp(4rem,5.67vw,8rem);line-height:.995;letter-spacing:-.046em;color:#fff}
-h1 i{letter-spacing:-.05em}
-.hero .button{margin-top:clamp(32px,2.95vw,56px);min-height:clamp(54px,4vw,66px);font-size:clamp(.95rem,1.12vw,1.125rem);padding-inline:1.65em}
+h1{font-size:clamp(4rem,5.67vw,8rem);line-height:.995;letter-spacing:-.046em;color:#fff;text-shadow:0 2px 24px #07130f66}
+h1 i{letter-spacing:-.05em;color:#ead3a5}
+.hero .button{margin-top:clamp(32px,2.95vw,56px);min-height:clamp(54px,4vw,66px);font-size:clamp(.95rem,1.12vw,1.125rem);padding-inline:1.65em;box-shadow:0 8px 26px #07130f36;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.hero .button:hover{transform:translateY(-2px);box-shadow:0 12px 30px #07130f4a}
 .hero .button svg{width:1.34em;height:1.34em;stroke-width:1.5}
 .hero-foot,.rendering-open{display:flex;align-items:center}
 .hero-foot{position:absolute;bottom:clamp(24px,2.35vw,48px);left:0;right:0;justify-content:flex-end}
 .circle{color:inherit;border:1px solid #ffffffa3;border-radius:50%;width:46px;height:46px;flex:none}
 .circle:hover{background:white;color:var(--ink);border-color:white}
 .circle svg{width:1.35rem;height:1.35rem}
-.rendering-open{gap:12px;font-size:.88rem;letter-spacing:.025em;color:#fff;padding:.6rem 0 .6rem 1rem;text-shadow:0 1px 5px #0009}
+.rendering-open{gap:12px;font-size:.88rem;letter-spacing:.025em;color:#fff;padding:.7rem 1rem;border:1px solid #ffffff72;border-radius:3px;background:#10251c70;backdrop-filter:blur(8px);text-shadow:0 1px 5px #0009}
 .rendering-open svg{width:1.4rem;height:1.4rem;transition:transform .2s}
 .rendering-open:hover svg{transform:scale(1.2)}
 /* Property and drawing index */
