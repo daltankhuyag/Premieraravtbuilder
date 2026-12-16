@@ -219,6 +219,53 @@ dialog.rendering{background:#122822;color:white;--line:#ffffff38}
   .about,.process{gap:5vw}
   .groups{gap:1.35rem}
 }
+@media(min-width:971px) and (max-width:1199px){
+  :root{--gutter:3.8vw;--mast:82px}
+  .brand img{width:150px}
+  nav{gap:1.15vw}
+  nav a{font-size:.82rem}
+  .contact-link{min-height:42px;font-size:.82rem;padding-inline:1rem}
+  h1{font-size:clamp(3.65rem,6.1vw,4.65rem)}
+  .hero{height:51vw;min-height:470px;max-height:610px}
+  .property h2{font-size:3.25rem}
+  .features{width:60%}
+  .study{grid-template-columns:minmax(270px,.78fr) minmax(0,1.22fr);gap:3.5vw}
+  .reverse{grid-template-columns:1.08fr .92fr}
+  .frame,.reverse .frame{height:clamp(500px,49vw,610px)}
+  .groups{gap:1.25rem}
+  .groups button{font-size:1.05rem}
+  .choices button{padding-inline:.9rem}
+  .description p,.intro,.reference{font-size:.94rem}
+  .about,.process{gap:4vw}
+}
+@media(min-width:1200px) and (max-width:1439px){
+  :root{--gutter:4.9vw;--mast:94px}
+  .brand img{width:clamp(172px,14vw,205px)}
+  nav{gap:clamp(18px,1.75vw,28px)}
+  nav a{font-size:.91rem}
+  .hero{height:clamp(570px,44vw,700px)}
+  .study{gap:4.5vw}
+  .reverse{grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr)}
+  .frame{height:clamp(540px,43vw,680px)}
+  .reverse .frame{height:clamp(560px,44vw,700px)}
+}
+@media(min-width:1440px){
+  :root{--gutter:clamp(72px,6.1vw,110px)}
+  .wrap{width:min(100% - var(--gutter)*2,1664px)}
+  .hero{height:clamp(680px,43.5vw,900px)}
+  .section{padding-block:clamp(88px,5.8vw,132px)}
+  .study{gap:clamp(72px,5vw,126px)}
+  .frame{height:clamp(680px,42vw,805px)}
+  .reverse .frame{height:clamp(650px,43vw,800px)}
+}
+@media(min-width:1920px){
+  :root{--gutter:clamp(110px,7.5vw,144px)}
+  .hero{height:min(900px,47vw)}
+  .mast{height:108px}
+  .property{margin-bottom:58px}
+  .frame{height:805px}
+  .reverse .frame{height:800px}
+}
 @media(max-width:970px){
   :root{--mast:76px;--gutter:5vw}
   .header-row{gap:16px}
