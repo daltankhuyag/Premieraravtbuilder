@@ -32,8 +32,11 @@ const residence = [
     drawing('second', 'Second floor', 'A-002', 'The primary suite opens onto a roof terrace above the rear porch. Three more bedrooms, each with a bath, share this floor with the laundry room.', '2,277 sq ft'),
     drawing('third', 'Third floor', 'A-003', 'A bedroom with a closet and a full bath sits under the roof. The stairs lead to a landing beside the mechanical room.', '731 sq ft')
   ]},
-  {title:'Front elevation', selected:0, gallery:true, views:[
+  {title:'Elevations', selected:0, gallery:true, views:[
     drawing('front', 'Full elevation', 'A-005', 'Two front gables frame the central dormer and covered entry. The drawing shows how the garage, porch and projecting bays align.'),
+    drawing('left-elevation', 'Left side elevation', 'A-006', 'Revised left side elevation showing the side windows, garage, deck and foundation levels.'),
+    drawing('right-elevation', 'Right side elevation', 'A-007', 'Revised right side elevation showing the sliding doors, side stairs and basement openings.'),
+    drawing('rear-elevation', 'Rear elevation', 'A-008', 'Revised rear elevation showing the rear windows, balcony, doors and exterior stairs.'),
     {...arlington, title:'Exterior concept', note:'The rendering illustrates one possible combination of materials and colors for the Arlington home. See sheet A-005 for the architectural elevation.'},
     drawing('entrance', 'Porch detail', 'A-005', 'A closer view of the steps, railing and front door beneath the porch roof. This detail comes from the front elevation.'),
     drawing('gable', 'Gable detail', 'A-005', 'The projecting window bay sits under a gable on the garage side of the house. This detail comes from the same elevation.')

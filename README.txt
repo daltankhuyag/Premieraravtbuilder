@@ -14,7 +14,7 @@ For a quick preview, open wwwroot/index.html directly in a browser. The website 
 
 - Choose **Concept rendering** on the homepage to see the full Arlington rendering. Zoom in to review details.
 
-- Choose **Our First Home** to view the Arlington plans. Switch between the four levels and **Front elevation**. The exterior rendering illustrates a possible design.
+- Choose **Our First Home** to view the Arlington plans. Switch between the four levels and **Elevations** to select the front, left side, right side and rear elevations. The exterior rendering illustrates a possible design.
 - Select **Expand** for presentation mode. Use the visible controls, a mouse wheel or a pinch gesture to zoom in the expanded view. Drag a magnified drawing to pan. Use the percentage or reset button to fit the view.
 - With the viewer in focus, use + or − to zoom and 0 to reset. At fit, the left and right keys switch drawings in presentation mode. When zoomed, the arrow keys pan. Press Escape to close.
 - Select **ADU Construction** for the detached office example. Its drawing shows an office over a garage. The site uses this drawing as a design reference for an accessory structure.
@@ -41,6 +41,9 @@ For a quick preview, open wwwroot/index.html directly in a browser. The website 
 | A-002 | Second floor | 2,277 sq ft |
 | A-003 | Third floor | 731 sq ft |
 | A-005 | Front elevation, porch and gable details | — |
+| A-006 | Left side elevation | — |
+| A-007 | Right side elevation | — |
+| A-008 | Rear elevation | — |
 | G-001 | Office and garage floor plans and four exterior elevations | — |
 
 The three above-grade floors total 5,033 sq ft. The homepage, About Us section and exterior concept view use the same Arlington rendering. The existing artwork reads “Premier Aravt Builders.” The website name is “Premier Aravt Builder.” Inquiries open a message to bay@premieraravt.com in the visitor’s email app.
