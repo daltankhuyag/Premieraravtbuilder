@@ -1,4 +1,11 @@
-var app = WebApplication.CreateBuilder(args).Build();
-app.UseDefaultFiles();
-app.UseStaticFiles();
-app.Run();
+public partial class Program
+{
+    public static void Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+        var app = builder.Build();
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+        app.Run();
+    }
+}
