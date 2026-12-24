@@ -1,0 +1,7 @@
+{
+  "name": "premier-aravt-builder",
+  "private": true,
+  "scripts": {
+    "dev": "dotnet run --launch-profile PremierAravt"
+  }
+}
