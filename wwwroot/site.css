@@ -75,6 +75,21 @@ h1 i{letter-spacing:-.05em;color:#ead3a5}
 .rendering-open{gap:12px;font-size:.88rem;letter-spacing:.025em;color:#fff;padding:.7rem 1rem;border:1px solid #ffffff72;border-radius:3px;background:#10251c70;backdrop-filter:blur(8px);text-shadow:0 1px 5px #0009}
 .rendering-open svg{width:1.4rem;height:1.4rem;transition:transform .2s}
 .rendering-open:hover svg{transform:scale(1.2)}
+/* Services */
+.services{background:var(--soft)}
+.services-head{max-width:850px;margin:0 auto clamp(34px,4vw,64px);text-align:center}
+.services-head .eyebrow{justify-content:center;margin-bottom:.8rem}
+.services-head .eyebrow:before{display:none}
+.services-head h2{font-size:clamp(2.8rem,4.2vw,4.8rem)}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.service-card{display:flex;min-height:300px;flex-direction:column;align-items:center;padding:clamp(24px,2.4vw,38px);border:1px solid var(--line);border-radius:24px;background:#ffffffa8;text-align:center}
+.service-icon{width:3.65rem;height:3.65rem;margin-bottom:1.15rem;stroke:var(--gold-text);stroke-width:1.35}
+.service-card h3{font:700 1.14rem/1.35 DM,Arial,sans-serif;letter-spacing:0}
+.service-card p{max-width:38ch;margin:.7rem auto 1rem;font-size:.96rem;line-height:1.65}
+.service-link{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:.45rem;font-size:.9rem;font-weight:700}
+.service-link:hover{color:var(--gold-text)}
+.service-link svg{width:1rem;height:1rem;transition:transform .2s}
+.service-link:hover svg{transform:translateX(3px)}
 /* Property and drawing index */
 #residence{padding-top:clamp(54px,4.65vw,92px)}
 .property{display:flex;align-items:center;justify-content:space-between;gap:2rem;margin-bottom:clamp(40px,3.6vw,74px)}
@@ -280,6 +295,21 @@ dialog.rendering{background:#122822;color:white;--line:#ffffff38}
   .frame{height:805px}
   .reverse .frame{height:800px}
 }
+@media(min-width:971px) and (max-width:1140px){
+  .header-row{gap:16px}
+  .brand{margin-right:auto}
+  .contact-link{display:none}
+  .nav-toggle{display:inline-flex;flex-direction:column;gap:7px;width:44px;height:44px;margin-right:-8px}
+  .nav-toggle span{width:25px;height:1.5px;background:white;transition:transform .2s}
+  .nav-toggle[aria-expanded=true] span:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  .header-row nav{display:none;position:absolute;inset:100% 0 auto;height:auto;max-height:calc(100dvh - var(--mast));overflow-y:auto;background:white;padding:6px var(--gutter) 26px;box-shadow:0 22px 24px #061c1217}
+  .header-row nav.shown{display:block}
+  .header-row nav a{display:block;border-top:1px solid var(--line);font-size:1.05rem;padding:.9rem 0;color:var(--ink);letter-spacing:0;text-transform:none}
+  .header-row nav a[aria-current]{color:var(--gold-text)}
+  .header-row nav a:after{display:none}
+  .header-row nav .compact-contact{display:block}
+}
 @media(max-width:970px){
   :root{--mast:88px;--gutter:5vw}
   .footer-nav{display:flex;position:static;inset:auto;height:auto;max-height:none;overflow:visible;background:none;padding:0;box-shadow:none}
@@ -303,6 +333,7 @@ dialog.rendering{background:#122822;color:white;--line:#ffffff38}
   .hero:after{background:linear-gradient(90deg,#081a13c7,#0a17126b 43%,#0a171222 60%,transparent),linear-gradient(0deg,#08181177,transparent 26%)}
   .hero .eyebrow{letter-spacing:.12em;gap:10px}
   .hero .eyebrow:before{width:29px}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   h1{font-size:6.6vw}
   .property{gap:1rem}
   .features dd{font-size:1.55rem}
@@ -395,6 +426,8 @@ dialog.rendering{background:#122822;color:white;--line:#ffffff38}
 }
 @media(max-width:600px){
   .header-row{gap:10px}
+  .services-grid{grid-template-columns:1fr}
+  .service-card{min-height:270px}
   .hero{min-height:0;height:auto}
   .hero-body{padding-block:clamp(38px,9vw,52px) 4vw;height:auto;display:block}
   .hero-text{padding:0}

@@ -328,7 +328,7 @@ document.addEventListener('keydown',e=>{
     menu.focus();
   }
 });
-window.matchMedia('(max-width:970px)').addEventListener('change',()=>toggleMenu(false));
+window.matchMedia('(max-width:1140px)').addEventListener('change',()=>toggleMenu(false));
 function markSection() {
   const offset = mast.offsetHeight + Math.min(130,innerHeight*.16);
   const bottom = scrollY+innerHeight>=document.documentElement.scrollHeight-3;
